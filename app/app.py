@@ -40,7 +40,7 @@ model, meta, metrics = load_artifacts()
 features, labels, stats = meta["features"], meta["feature_labels"], meta["feature_stats"]
 threshold = float(meta["decision_threshold"])
 
-st.title("🛠️ Engine Predictive Maintenance")
+st.title("🛠️ Engine Predictive Maintenance - Hrishikesh Bose")
 st.caption(
     f"Model: **{meta['model_name']}** · decision threshold **{threshold:.2f}** "
     f"(tuned to catch ≥{meta['target_recall']:.0%} of faulty engines) · "
