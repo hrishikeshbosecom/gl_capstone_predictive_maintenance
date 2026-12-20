@@ -1,0 +1,65 @@
+{
+  "selected_model": "XGBoost",
+  "selection_metric": "cv_roc_auc",
+  "cv_roc_auc": 0.702776117918455,
+  "baseline_always_faulty": {
+    "threshold": 0.5,
+    "accuracy": 0.6304069618633222,
+    "precision": 0.6304069618633222,
+    "recall": 1.0,
+    "f1": 0.7733124018838304,
+    "roc_auc": 0.5,
+    "pr_auc": 0.6304069618633222,
+    "tp": 2463,
+    "fp": 1444,
+    "tn": 0,
+    "fn": 0,
+    "cost_per_engine": 0.36959303813667777
+  },
+  "test_at_threshold_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.6662400819042744,
+    "precision": 0.6914436736042286,
+    "recall": 0.8497766950872919,
+    "f1": 0.7624772313296904,
+    "roc_auc": 0.7022673799377603,
+    "pr_auc": 0.8000522477413381,
+    "tp": 2093,
+    "fp": 934,
+    "tn": 510,
+    "fn": 370,
+    "cost_per_engine": 0.7125671871000768
+  },
+  "test_at_tuned_threshold": {
+    "threshold": 0.45,
+    "accuracy": 0.6626567699001792,
+    "precision": 0.6709465512093162,
+    "recall": 0.9123020706455542,
+    "f1": 0.7732278045423262,
+    "roc_auc": 0.7022673799377603,
+    "pr_auc": 0.8000522477413381,
+    "tp": 2247,
+    "fp": 1102,
+    "tn": 342,
+    "fn": 216,
+    "cost_per_engine": 0.5584847709239826
+  },
+  "decision_threshold_policy": "max precision with OOF recall >= 0.9",
+  "cost_analysis": {
+    "cost_false_negative": 5.0,
+    "cost_false_positive": 1.0,
+    "break_even_ratio_at_0.5": 1.3783783783783783,
+    "break_even_ratio_at_tuned": 1.5833333333333333,
+    "cost_per_engine_inspect_all": 0.36959303813667777,
+    "cost_per_engine_model_at_0.5": 0.7125671871000768,
+    "cost_per_engine_model_at_tuned": 0.5584847709239826
+  },
+  "permutation_importance": {
+    "engine_rpm": 0.1376,
+    "lub_oil_pressure": 0.0147,
+    "fuel_pressure": 0.0253,
+    "coolant_pressure": 0.004,
+    "lub_oil_temp": 0.0144,
+    "coolant_temp": 0.0019
+  }
+}

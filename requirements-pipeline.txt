@@ -1,0 +1,7 @@
+# Training pipeline + notebook dependencies (used by GitHub Actions).
+-r requirements.txt
+scipy==1.18.1
+mlflow==3.18.2
+matplotlib==3.11.2
+seaborn==0.13.2
+pytest==9.2.0

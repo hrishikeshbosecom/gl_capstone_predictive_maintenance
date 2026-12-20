@@ -1,0 +1,9 @@
+# Runtime dependencies for the Streamlit app (read by Streamlit Community Cloud).
+# Versions are pinned to match the environment that trains the model in CI, so the
+# committed joblib model always unpickles cleanly.
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+xgboost==3.4.1
+joblib==1.6.0

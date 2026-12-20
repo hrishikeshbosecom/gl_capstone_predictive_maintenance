@@ -1,0 +1,86 @@
+{
+  "model_name": "XGBoost",
+  "model_file": "best_model.joblib",
+  "features": [
+    "engine_rpm",
+    "lub_oil_pressure",
+    "fuel_pressure",
+    "coolant_pressure",
+    "lub_oil_temp",
+    "coolant_temp"
+  ],
+  "feature_labels": {
+    "engine_rpm": "Engine RPM (rev/min)",
+    "lub_oil_pressure": "Lub oil pressure (bar)",
+    "fuel_pressure": "Fuel pressure (bar)",
+    "coolant_pressure": "Coolant pressure (bar)",
+    "lub_oil_temp": "Lub oil temperature (\u00b0C)",
+    "coolant_temp": "Coolant temperature (\u00b0C)"
+  },
+  "target": "engine_condition",
+  "positive_class": "1 = faulty / needs maintenance",
+  "decision_threshold": 0.45,
+  "target_recall": 0.9,
+  "cost_false_negative": 5.0,
+  "cost_false_positive": 1.0,
+  "best_params": {
+    "colsample_bytree": 0.7698460661945399,
+    "learning_rate": 0.07357031542417702,
+    "max_depth": 2,
+    "min_child_weight": 13,
+    "n_estimators": 140,
+    "scale_pos_weight": 1.0,
+    "subsample": 0.9208787923016158
+  },
+  "feature_stats": {
+    "engine_rpm": {
+      "min": 77.0,
+      "max": 2239.0,
+      "median": 746.0,
+      "p05": 443.0,
+      "p95": 1322.0
+    },
+    "lub_oil_pressure": {
+      "min": 0.003384113,
+      "max": 7.265565536,
+      "median": 3.154229525,
+      "p05": 1.9346966197,
+      "p95": 5.06041056
+    },
+    "fuel_pressure": {
+      "min": 0.003187131,
+      "max": 21.13832551,
+      "median": 6.195973876,
+      "p05": 3.117065395,
+      "p95": 12.141550383999995
+    },
+    "coolant_pressure": {
+      "min": 0.002482733,
+      "max": 7.478504946,
+      "median": 2.166345255,
+      "p05": 1.0834341906,
+      "p95": 4.459135348399999
+    },
+    "lub_oil_temp": {
+      "min": 71.32197369,
+      "max": 89.58079551,
+      "median": 76.80935697,
+      "p05": 74.263194288,
+      "p95": 84.943065615
+    },
+    "coolant_temp": {
+      "min": 61.67332472,
+      "max": 118.371957,
+      "median": 78.36818356,
+      "p05": 68.42437331100001,
+      "p95": 88.61865230199999
+    }
+  },
+  "trained_at_utc": "2026-12-20T13:00:14+00:00",
+  "versions": {
+    "python": "3.12.16",
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2"
+  }
+}

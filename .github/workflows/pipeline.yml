@@ -1,0 +1,157 @@
+# End-to-end ML pipeline for engine predictive maintenance.
+#
+#   register  -> validate the dataset in data/ and write the data card
+#   prepare   -> clean + stratified train/test split, shared as a workflow artifact
+#   train     -> tune 6 algorithms, log every trial to MLflow, save the best model
+#   test      -> pytest: schema, model sanity, model beats baseline, app smoke test
+#   deploy    -> commit the new model + reports back to main; Streamlit Community
+#                Cloud redeploys the app automatically from that commit
+name: ML Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "models/**"
+      - "reports/**"
+      - "notebooks/**"
+      - "data/data_card.json"
+      - "**.md"
+      - "LICENSE"
+  workflow_dispatch:
+
+# Never run two pipelines at once: both would try to push a model to main.
+concurrency:
+  group: ml-pipeline
+  cancel-in-progress: false
+
+env:
+  PYTHON_VERSION: "3.12"
+  MLFLOW_DISABLE_AGENT_HINT: "1"
+
+jobs:
+  register:
+    name: 1. Data registration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-pipeline.txt
+      - run: pip install -r requirements-pipeline.txt
+      - name: Validate and register dataset
+        run: python src/register_data.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: data-card
+          path: data/data_card.json
+
+  prepare:
+    name: 2. Data preparation
+    needs: register
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-pipeline.txt
+      - run: pip install -r requirements-pipeline.txt
+      - name: Clean data and create train/test split
+        run: python src/prepare_data.py
+      - name: Share train/test split with the next job
+        uses: actions/upload-artifact@v7
+        with:
+          name: train-test-split
+          path: data/processed/
+          if-no-files-found: error
+
+  train:
+    name: 3. Model building + experiment tracking
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-pipeline.txt
+      - run: pip install -r requirements-pipeline.txt
+      - name: Download train/test split
+        uses: actions/download-artifact@v8
+        with:
+          name: train-test-split
+          path: data/processed/
+      - name: Tune, track (MLflow) and evaluate models
+        run: python src/train.py
+      - name: Upload model and reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: model-bundle
+          path: |
+            models/
+            reports/
+          if-no-files-found: error
+      - name: Upload MLflow tracking store
+        uses: actions/upload-artifact@v7
+        with:
+          name: mlflow-runs
+          path: mlruns/
+
+  test:
+    name: 4. Tests
+    needs: train
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements-pipeline.txt
+      - run: pip install -r requirements-pipeline.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: model-bundle
+          path: .
+      - name: Run test suite
+        run: pytest -v tests/
+
+  deploy:
+    name: 5. Commit model to main
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: model-bundle
+          path: .
+      - uses: actions/download-artifact@v8
+        with:
+          name: data-card
+          path: data/
+      - name: Commit and push model, metrics and reports
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/ reports/ data/data_card.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "chore(model): retrain via pipeline run ${{ github.run_number }} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Summary
+        run: |
+          echo "### Model updated" >> "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json;m=json.load(open('models/metrics.json'));t=m['test_at_tuned_threshold'];print(f\"**{m['selected_model']}**: ROC-AUC {t['roc_auc']:.3f}, recall {t['recall']:.3f}, precision {t['precision']:.3f}, threshold {t['threshold']}\")" >> "$GITHUB_STEP_SUMMARY"
