@@ -1,7 +1,7 @@
 model,cv_roc_auc,test_roc_auc,test_accuracy,test_precision,test_recall,test_f1,tuning_time_s,best_params
-XGBoost,0.7028,0.7023,0.6662,0.6914,0.8498,0.7625,10.0,"{""colsample_bytree"": 0.7698460661945399, ""learning_rate"": 0.07357031542417702, ""max_depth"": 2, ""min_child_weight"": 13, ""n_estimators"": 140, ""scale_pos_weight"": 1.0, ""subsample"": 0.9208787923016158}"
-GradientBoosting,0.7027,0.7015,0.6678,0.6926,0.8506,0.7635,59.4,"{""learning_rate"": 0.05514718587869894, ""max_depth"": 2, ""min_samples_leaf"": 24, ""n_estimators"": 156, ""subsample"": 0.9118764001091078}"
-RandomForest,0.7011,0.6959,0.6342,0.767,0.6029,0.6752,71.2,"{""class_weight"": ""balanced"", ""max_depth"": 8, ""max_features"": ""log2"", ""min_samples_leaf"": 97, ""n_estimators"": 290}"
-Bagging,0.7,0.6977,0.6616,0.6634,0.9403,0.778,43.9,"{""estimator__min_samples_leaf"": 80, ""max_features"": 0.8058265802441404, ""max_samples"": 0.3035331526098587, ""n_estimators"": 138}"
-AdaBoost,0.6977,0.6922,0.6591,0.676,0.8819,0.7653,47.6,"{""learning_rate"": 0.15930522616241014, ""n_estimators"": 201}"
-DecisionTree,0.6854,0.6779,0.6583,0.6921,0.825,0.7527,3.9,"{""class_weight"": null, ""criterion"": ""entropy"", ""max_depth"": 9, ""min_samples_leaf"": 162}"
+XGBoost,0.7028,0.7023,0.6662,0.6914,0.8498,0.7625,6.4,"{""colsample_bytree"": 0.7698460661945399, ""learning_rate"": 0.07357031542417702, ""max_depth"": 2, ""min_child_weight"": 13, ""n_estimators"": 140, ""scale_pos_weight"": 1.0, ""subsample"": 0.9208787923016158}"
+GradientBoosting,0.7027,0.7015,0.6678,0.6926,0.8506,0.7635,41.2,"{""learning_rate"": 0.05514718587869894, ""max_depth"": 2, ""min_samples_leaf"": 24, ""n_estimators"": 156, ""subsample"": 0.9118764001091078}"
+RandomForest,0.7011,0.6959,0.6342,0.767,0.6029,0.6752,48.3,"{""class_weight"": ""balanced"", ""max_depth"": 8, ""max_features"": ""log2"", ""min_samples_leaf"": 97, ""n_estimators"": 290}"
+Bagging,0.7,0.6977,0.6616,0.6634,0.9403,0.778,29.8,"{""estimator__min_samples_leaf"": 80, ""max_features"": 0.8058265802441404, ""max_samples"": 0.3035331526098587, ""n_estimators"": 138}"
+AdaBoost,0.6977,0.6922,0.6591,0.676,0.8819,0.7653,31.5,"{""learning_rate"": 0.15930522616241014, ""n_estimators"": 201}"
+DecisionTree,0.6854,0.6779,0.6583,0.6921,0.825,0.7527,2.5,"{""class_weight"": null, ""criterion"": ""entropy"", ""max_depth"": 9, ""min_samples_leaf"": 162}"
